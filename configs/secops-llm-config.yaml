@@ -1,0 +1,74 @@
+# SecOps LLM Configuration
+# Deterministic sampling for security operations
+
+llm_config:
+  provider: "openai"  # or "anthropic"
+  model: "gpt-4-turbo-preview"
+  
+  # Deterministic Sampling (Critical for SecOps)
+  temperature: 0.1      # Low temperature for reproducible outputs
+  top_p: 0.9           # Focused response generation
+  frequency_penalty: 0.2
+  presence_penalty: 0.1
+  
+  # Token Management
+  max_tokens: 2000
+  json_mode: true      # Force structured output for SOAR integration
+  
+  # Security Hardening
+  security:
+    prompt_injection_protection: true
+    role_based_constraints: true
+    output_guardrails: true
+    pii_sanitization: true
+    
+  # Performance Optimization
+  caching:
+    enabled: true
+    semantic_caching: true
+    cache_ttl: 3600  # 1 hour
+    
+  # Context Window Optimization
+  context:
+    max_tokens: 8000
+    log_sanitization: true
+    noise_filtering: true
+    
+  # System Prompts
+  system_prompt: |
+    You are a Security Operations Center (SOC) analyst with expertise in:
+    - Log analysis and incident triage
+    - IOC (Indicators of Compromise) extraction
+    - False positive identification
+    - Security event correlation
+    
+    Always provide:
+    1. Structured JSON output
+    2. Actionable recommendations
+    3. Confidence scores
+    4. Relevant IOCs
+    
+    Never:
+    - Generate verbose explanations
+    - Hallucinate IOCs
+    - Provide non-actionable information
+    - Execute any commands or scripts
+
+# Guardrails
+guardrails:
+  blocked_patterns:
+    - "base64"
+    - "hex_encoded"
+    - "exec("
+    - "eval("
+    - "system("
+    
+  allowed_roles:
+    - "secops_analyst"
+    - "security_engineer"
+    - "incident_responder"
+    
+  output_constraints:
+    max_length: 2000
+    required_fields: ["severity", "iocs", "recommendations"]
+    format: "json"

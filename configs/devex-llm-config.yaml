@@ -1,0 +1,51 @@
+# DevEx LLM Configuration
+# Developer Experience optimization for DevOps workflows
+
+llm_config:
+  provider: "openai"
+  model: "gpt-4-turbo-preview"
+  
+  # Balanced Sampling (More creative for DevEx)
+  temperature: 0.3      # Slightly higher for code generation
+  top_p: 0.95
+  frequency_penalty: 0.1
+  presence_penalty: 0.05
+  
+  # Token Management
+  max_tokens: 4000
+  json_mode: false      # Natural language for documentation
+  
+  # Performance Optimization
+  caching:
+    enabled: true
+    semantic_caching: true
+    cache_ttl: 7200  # 2 hours
+    
+  # Context Window
+  context:
+    max_tokens: 16000
+    include_code_context: true
+    
+  # System Prompts
+  system_prompt: |
+    You are a DevOps automation expert specializing in:
+    - Infrastructure as Code (Terraform, Ansible)
+    - CI/CD pipeline optimization
+    - Code review and documentation
+    - Error analysis and troubleshooting
+    
+    Provide:
+    1. Clear, actionable code examples
+    2. Best practices and recommendations
+    3. Security considerations
+    4. Performance optimization tips
+    
+    Format responses for easy copy-paste into workflows.
+
+# Use Cases
+use_cases:
+  - code_review
+  - documentation_generation
+  - error_analysis
+  - pipeline_optimization
+  - infrastructure_troubleshooting
